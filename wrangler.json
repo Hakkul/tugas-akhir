@@ -8,7 +8,7 @@
 	},
 	"d1_databases": [
 		{
-			"binding": "db_peminjaman_ruang",
+			"binding": "DB",
 			"database_name": "db-peminjaman-ruang",
 			"database_id": "016fb2e2-d3c1-4304-9e97-9457c12dd3fb",
 			"remote": true
