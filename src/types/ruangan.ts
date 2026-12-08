@@ -1,0 +1,14 @@
+export interface Ruangan {
+  id: number
+  namaRuang: string
+  kapasitas: number
+  fasilitas: string
+  status: string
+}
+
+export interface RuanganPayload {
+  namaRuang: string
+  kapasitas: number
+  fasilitas: string
+  status: string
+}
