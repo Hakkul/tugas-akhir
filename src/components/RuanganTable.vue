@@ -26,7 +26,7 @@ const emit = defineEmits<{
         <p v-if="loading && daftar.length === 0">Mengambil data dari database</p>
         <p v-else-if="daftar.length === 0">Belum ada data ruang. Silahkan tambah di atas</p>
 
-      <div v-else class="table-responsive">
+<div v-else class="table-responsive">
       <table>
         <thead>
           <tr>
@@ -40,12 +40,14 @@ const emit = defineEmits<{
         </thead>
         <tbody>
           <tr v-for="item in daftar" :key="item.id">
-            <td>{{ item.id }}</td>
-            <td><strong>{{ item.namaRuang }}</strong></td>
-            <td>{{ item.kapasitas }} org</td>
-            <td>{{ item.fasilitas }}</td>
-            <td><span :class="['badge', item.status]">{{ item.status }}</span></td>
-            <td class="aksi-cell">
+            <td data-label="ID">{{ item.id }}</td>
+            <td data-label="Nama Ruangan"><strong>{{ item.namaRuang }}</strong></td>
+            <td data-label="Kapasitas">{{ item.kapasitas }} org</td>
+            <td data-label="Fasilitas">{{ item.fasilitas }}</td>
+            <td data-label="Status">
+              <span :class="['badge', item.status]">{{ item.status }}</span>
+            </td>
+            <td data-label="Aksi" class="aksi-cell">
               <button @click="emit('edit', item)" class="btn-edit">Edit</button>
               <button @click="emit('hapus', item.id, item.namaRuang)" class="btn-delete">Hapus</button>
             </td>
