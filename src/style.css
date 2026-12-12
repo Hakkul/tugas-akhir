@@ -1,3 +1,6 @@
+@import './styles/form.css';
+@import './styles/table.css';
+
 /* Reset & Tata Letak Utama */
 * {
   box-sizing: border-box;
@@ -51,43 +54,7 @@ h1 {
   margin-bottom: 1rem;
 }
 
-/* Formulir */
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.field label {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-input,
-select {
-  width: 100%;
-  padding: 0.5rem 0.65rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  background-color: #ffffff;
-}
-
-.actions {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-/* Tombol */
+/* Tombol Global */
 button {
   padding: 0.5rem 1rem;
   border: none;
@@ -123,83 +90,12 @@ button:disabled {
   padding: 0.3rem 0.65rem;
 }
 
-/* Tabel & Badge Status */
-.table-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.table-header h2 {
-  margin: 0;
-}
-
-.table-responsive {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  width: 100%;
-  min-width: 560px;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  text-align: left;
-  padding: 0.65rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-th {
-  background: #f8fafc;
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
-
-.aksi-cell {
-  display: flex;
-  gap: 0.4rem;
-  white-space: nowrap;
-}
-
-.badge {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  text-transform: capitalize;
-  white-space: nowrap;
-}
-
-.badge.tersedia {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge.perbaikan {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-/* Penyesuaian Layar HP (<= 640px) */
 @media (max-width: 640px) {
   .container {
-    margin: 1rem auto;
+    padding: 1rem;
   }
 
   .card {
     padding: 1rem;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .actions button {
-    width: 100%;
   }
 }
