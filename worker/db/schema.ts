@@ -1,9 +1,9 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
-
+import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core"; //Mengimport fungsi skema table & tipe data SQLite dari drizzle
+// Mendifinisiakan tabel 'ruangan' yang akan di generet menjadi sql
 export const ruangan = sqliteTable('ruangan', {
-    id: integer('id').primaryKey({ autoIncrement: true}),
-    namaRuang: text('nama_ruang').notNull(),
-    kapasitas: integer('kapasitas').notNull(),
-    fasilitas: text('fasilitas').notNull(),
-    status: text('status').notNull().default('tersedia')
+    id: integer('id').primaryKey({ autoIncrement: true}), //primary key integer yang akan bertambah otomatis, setiap ada data baru
+    namaRuang: text('nama_ruang').notNull(), // pemtann 'namaRuang di typescirpt di simpan di kolom nama_ruang 
+    kapasitas: integer('kapasitas').notNull(), //Menyimpan ruangan dalam bentuk bilangan bulat (integer)
+    fasilitas: text('fasilitas').notNull(), // Menyimpan daftar fasilitas ruangan dalam bentuk text
+    status: text('status').notNull().default('tersedia') //Mentimpan status ketersediaan ('tersedia' /'perbaikan') dengan nilai default 'tersedia' jika tidak di isi
 })
