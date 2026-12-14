@@ -7,3 +7,12 @@ export const ruangan = sqliteTable('ruangan', {
     fasilitas: text('fasilitas').notNull(), // Menyimpan daftar fasilitas ruangan dalam bentuk text
     status: text('status').notNull().default('tersedia') //Mentimpan status ketersediaan ('tersedia' /'perbaikan') dengan nilai default 'tersedia' jika tidak di isi
 })
+
+export const users = sqliteTable('users', {
+   id: integer('id').primaryKey({ autoIncrement: true}),
+   nama: text('nama').notNull(),
+   email: text('email').notNull().unique(),
+   passwordHash: text('password_hash').notNull(),
+   role: text('role', {enum: ['admin', 'peminjam']}).notNull().default('peminjam'),
+   createdAt: text('created_at').notNull().default('CURRENT_TIMESTAMP')
+})
