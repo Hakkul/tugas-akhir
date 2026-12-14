@@ -26,7 +26,7 @@ const emit = defineEmits<{
         <p v-if="loading && daftar.length === 0">Mengambil data dari database</p>
         <p v-else-if="daftar.length === 0">Belum ada data ruang. Silahkan tambah di atas</p>
 
-<div v-else class="table-responsive">
+    <div v-else class="table-responsive">
       <table>
         <thead>
           <tr>
@@ -42,7 +42,7 @@ const emit = defineEmits<{
           <tr v-for="item in daftar" :key="item.id">
             <td data-label="ID">{{ item.id }}</td>
             <td data-label="Nama Ruangan"><strong>{{ item.namaRuang }}</strong></td>
-            <td data-label="Kapasitas">{{ item.kapasitas }} org</td>
+            <td data-label="Kapasitas">{{ item.kapasitas }} orang</td>
             <td data-label="Fasilitas">{{ item.fasilitas }}</td>
             <td data-label="Status">
               <span :class="['badge', item.status]">{{ item.status }}</span>
