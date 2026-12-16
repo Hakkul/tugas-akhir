@@ -3,6 +3,7 @@ import type { Ruangan } from '../types/ruangan';
 
 defineProps<{
     daftar: Ruangan[]
+    isAdmin?: boolean
     loading: boolean
 }>()
 
@@ -24,7 +25,9 @@ const emit = defineEmits<{
         </div>
 
         <p v-if="loading && daftar.length === 0">Mengambil data dari database</p>
-        <p v-else-if="daftar.length === 0">Belum ada data ruang. Silahkan tambah di atas</p>
+        <p v-else-if="daftar.length === 0">
+         {{ isAdmin ? 'Belum ada data ruang. Silakan tambah di atas.' : 'Belum ada data ruang tersedia.' }}
+        </p>
 
     <div v-else class="table-responsive">
       <table>
@@ -35,7 +38,7 @@ const emit = defineEmits<{
             <th>Kapasitas</th>
             <th>Fasilitas</th>
             <th>Status</th>
-            <th>Aksi</th>
+            <th v-if="isAdmin">Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -47,7 +50,7 @@ const emit = defineEmits<{
             <td data-label="Status">
               <span :class="['badge', item.status]">{{ item.status }}</span>
             </td>
-            <td data-label="Aksi" class="aksi-cell">
+            <td v-if="isAdmin" data-label="Aksi" class="aksi-cell">
               <button @click="emit('edit', item)" class="btn-edit">Edit</button>
               <button @click="emit('hapus', item.id, item.namaRuang)" class="btn-delete">Hapus</button>
             </td>
