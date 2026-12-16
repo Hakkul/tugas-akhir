@@ -3,11 +3,43 @@ import { ref, onMounted } from 'vue'
 import type { Ruangan, RuanganPayload } from './types/ruangan'
 import RuanganForm from './components/RuanganForm.vue'
 import RuanganTable from './components/RuanganTable.vue'
+import LoginForm from './components/LoginForm.vue'
+import RegisterForm from './components/RegisterForm.vue'
+import type { User } from './types/auth'
+import './styles/layout.css'
 
 const daftarRuangan = ref<Ruangan[]>([])
 const ruanganDiedit = ref<Ruangan | null>(null)
 const loading = ref(false)
 const pesanError = ref('')
+
+const currentUser = ref<User | null>(null)
+const cekAuthSelesai = ref(false)
+const halamanAuth = ref<'login' | 'register'>('login')
+
+async function cekSesi() {
+  try {
+    const res = await fetch('/api/auth/me')
+    if (res.ok) {
+      const data = await res.json()
+      currentUser.value = data.user
+    }
+  } finally {
+    cekAuthSelesai.value = true
+  }
+}
+
+async function handleLoginSukses(user: User) {
+  currentUser.value = user
+  await ambilDataRuangan()
+}
+
+async function handleLogout() {
+  await fetch('/api/auth/logout', { method: 'POST' })
+  currentUser.value = null
+  ruanganDiedit.value = null
+  pesanError.value = ''
+}
 
 async function ambilDataRuangan() {
   loading.value = true
@@ -57,28 +89,60 @@ async function hapusRuangan(id: number, nama: string) {
   }
 }
 
-onMounted(ambilDataRuangan)
+onMounted(() => {
+  cekSesi()
+  ambilDataRuangan()
+})
 </script>
 
 <template>
-  <main class="container">
-    <h1>Sistem Peminjaman Ruangan</h1>
-    <p class="subtitle">Progress 2 — Manajemen Data Master Ruangan (CRUD + D1)</p>
+  <main v-if="cekAuthSelesai" class="container">
+    <!-- Halaman Autentikasi (jika belum login) -->
+    <template v-if="!currentUser">
+      <LoginForm
+        v-if="halamanAuth === 'login'"
+        @sukses="handleLoginSukses"
+        @pindah-register="halamanAuth = 'register'"
+      />
+      <RegisterForm
+        v-else
+        @sukses-daftar="halamanAuth = 'login'"
+        @pindah-login="halamanAuth = 'login'"
+      />
+    </template>
 
-    <div v-if="pesanError" class="alert-error">{{ pesanError }}</div>
+  <!-- Halaman Utama (jika sudah login) -->
+    <template v-else>
+      <header class="app-header">
+        <div>
+          Halo, <strong>{{ currentUser.nama }}</strong>
+          <span> ({{ currentUser.role }})</span>
+        </div>
+        <button @click="handleLogout">Logout</button>
+      </header>
 
-    <RuanganForm
-      :data-edit="ruanganDiedit"
-      @simpan="simpanRuangan"
-      @batal="ruanganDiedit = null"
-    />
+      <h1>Sistem Peminjaman Ruangan</h1>
+      <p class="subtitle">Progress 3 — Autentikasi, Hak Akses &amp; Manajemen Ruangan</p>
 
-    <RuanganTable
-      :daftar="daftarRuangan"
-      :loading="loading"
-      @muat-ulang="ambilDataRuangan"
-      @edit="(item) => (ruanganDiedit = item)"
-      @hapus="hapusRuangan"
-    />
+      <div v-if="pesanError" class="alert-error">{{ pesanError }}</div>
+
+      <!-- Form CRUD hanya tampil untuk Admin -->
+      <RuanganForm
+        v-if="currentUser.role === 'admin'"
+        :data-edit="ruanganDiedit"
+        @simpan="simpanRuangan"
+        @batal="ruanganDiedit = null"
+      />
+
+      <!-- Tabel Ruangan tampil untuk Admin & Peminjam -->
+      <RuanganTable
+        :daftar="daftarRuangan"
+        :loading="loading"
+        :is-admin="currentUser.role === 'admin'"
+        @muat-ulang="ambilDataRuangan"
+        @edit="(item) => (ruanganDiedit = item)"
+        @hapus="hapusRuangan"
+      />
+    </template>
   </main>
 </template>
