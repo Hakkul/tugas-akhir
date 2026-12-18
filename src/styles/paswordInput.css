@@ -1,0 +1,57 @@
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-wrapper .toggle-btn {
+  position: absolute;
+  right: 0.5rem;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.password-wrapper .toggle-btn:hover {
+  background: transparent;
+  color: #1f2937;
+}
+
+.password-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem; /* ruang kanan 2.5rem untuk ikon mata */
+  font-size: 0.875rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+}
+
+.password-input:focus {
+  border-color: #3b82f6;
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  color: #1f2937;
+}
