@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import PasswordInput from './ui/passwordInput.vue'
 import '../styles/auth.css'
 
 const emit = defineEmits<{
@@ -62,14 +63,13 @@ async function handleRegister() {
       </div>
 
       <div class="field">
-        <label for="reg-password">Password</label>
-        <input
-          id="reg-password"
+        <label for="login-password">Password</label>
+        <PasswordInput
+          id="login-password"
           v-model="password"
-          type="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
           required
-          minlength="6"
-          placeholder="Minimal 6 karakter"
         />
       </div>
 

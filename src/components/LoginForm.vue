@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import PasswordInput from './ui/passwordInput.vue'
 import type { User } from '../types/auth'
 import '../styles/auth.css'
 
@@ -51,9 +52,15 @@ async function handleLogin() {
         <input id="login-email" v-model="email" type="email" required placeholder="email@kampus.ac.id" />
       </div>
 
-      <div class="field">
+     <div class="field">
         <label for="login-password">Password</label>
-        <input id="login-password" v-model="password" type="password" required placeholder="Masukkan password" />
+        <PasswordInput
+          id="login-password"
+          v-model="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        />
       </div>
 
       <button type="submit" :disabled="loading">
