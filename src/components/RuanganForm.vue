@@ -68,12 +68,12 @@ function handleSubmit() {
             </div>
 
             <div class="field">
-  <label>Status</label>
-  <select v-model="form.status">
-    <option value="tersedia">Tersedia</option>
-    <option value="perbaikan">Perbaikan</option>
-  </select>
-</div>
+            <label>Status</label>
+            <select v-model="form.status">
+                <option value="tersedia">Tersedia</option>
+                <option value="perbaikan">Perbaikan</option>
+            </select>
+            </div>
 
             <div class="actions">
                 <button type="submit" class="btn-primary"> 
