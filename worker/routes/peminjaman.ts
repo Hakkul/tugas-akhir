@@ -184,3 +184,5 @@ peminjamanRoute.delete('/:id', requireAuth, async (c) => {
     await db.delete(peminjaman).where(eq(peminjaman.id, id))
     return c.json({ message: 'Peminjaman berhasil dihapus' })
 })
+
+export default peminjamanRoute
