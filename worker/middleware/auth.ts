@@ -24,7 +24,7 @@ export const requreAdmin = createMiddleware<Env>(async (c, next) => {
     }
 
     try {
-        const secret = c.env.JWT_SECRET || 'dev-secret-ganti-di-prodyction'
+        const secret = c.env.JWT_SECRET || 'dev-secret-ganti-di-production'
         const payload = await verify(token, secret, 'HS256')
 
         if (payload.role !== 'admin') {
