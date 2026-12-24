@@ -15,7 +15,7 @@ export interface Peminjaman {
 }
 
 export interface PeminjamanPayload {
-    ruangId: number,
+    ruanganId: number,
     tanggal: string,
     jamMulai: string,
     jamSelesai: string
