@@ -1,0 +1,162 @@
+.table-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 20px;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.btn-reload {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #334155;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-reload:hover {
+  background-color: #f8fafc;
+}
+
+.table-state {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.data-table thead {
+  background-color: #f8fafc;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.cell-bold {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.badge-disetujui {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.badge-ditolak {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-menunggu {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions-cell button {
+  margin-left: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.actions-cell button:first-child {
+  margin-left: 0;
+}
+
+.btn-approve {
+  border: none;
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.btn-approve:hover {
+  background-color: #047857;
+}
+
+.btn-reject {
+  border: none;
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-reject:hover {
+  background-color: #b91c1c;
+}
+
+.btn-delete {
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+}
+
+.btn-delete:hover {
+  background-color: #f1f5f9;
+}
