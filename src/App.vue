@@ -234,8 +234,6 @@ onMounted(() => {
       </header>
 
       <h1>Sistem Peminjaman Ruangan</h1>
-      <p class="subtitle">Progress 3 — Autentikasi, Hak Akses &amp; Manajemen Ruangan</p>
-
       <!-- Navigasi Tab -->
       <nav class="tabs">
         <button
