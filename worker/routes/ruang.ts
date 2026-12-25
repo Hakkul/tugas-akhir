@@ -1,18 +1,82 @@
 import { Hono } from 'hono'
 import { drizzle } from 'drizzle-orm/d1' // Penghubung Drizzle dengan database cloudflare D1
-import { eq } from 'drizzle-orm' // Operator Perbandingan sama dengan (=) untuk where
-import { ruangan } from '../db/schema.ts' // Skema definisi table ruangan
+import { asc, eq, and } from 'drizzle-orm' // Operator Perbandingan sama dengan (=) untuk where
+import { peminjaman, ruangan, users } from '../db/schema.ts' // Skema definisi table ruangan
 
 // Inisialisasi sub-router dengan tipe Env agar c.env.DB dikenali TypeScript
 const ruangApp = new Hono<{ Bindings: Env}>() 
 
+
+function getWaktuWIB() {
+  const now = new Date()
+
+  const tanggal = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now) // format: YYYY-MM-DD
+
+  const jam = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(now) // format: HH:mm
+
+  return { tanggal, jam }
+}
 // GET mengambil seluruh daftar ruangan
 ruangApp.get('/', async (c) => {
     const db = drizzle(c.env.DB) // Membungkus koneksi D1 dengan drizzle
-    const hasil = await db.select().from(ruangan) // Menjalankan query: SELECT * FROM ruangan
-    return c.json(hasil) // Mengirimkan hasil query dalam format json
-})
+    const { tanggal: hariIni, jam: jamSekarang } = getWaktuWIB()
+    const daftarRuangan = await db.select().from(ruangan) // Menjalankan query: SELECT * FROM ruangan
 
+   const peminjamanHariIni = await db
+    .select({
+      ruanganId: peminjaman.ruanganId,
+      namaPeminjam: users.nama,
+      jamMulai: peminjaman.jamMulai,
+      jamSelesai: peminjaman.jamSelesai,
+    })
+    .from(peminjaman)
+    .innerJoin(users, eq(peminjaman.userId, users.id))
+    .where(
+      and(
+        eq(peminjaman.tanggal, hariIni),
+        eq(peminjaman.status, 'disetujuhi')
+      )
+    )
+    .orderBy(asc(peminjaman.jamMulai))
+
+  // 3. Gabungkan jadwal hari ini ke masing-masing ruangan
+  const hasil = daftarRuangan.map((r) => {
+    const jadwal = peminjamanHariIni.filter((p) => p.ruanganId === r.id)
+    const aktif =
+      jadwal.find(
+        (p) => jamSekarang >= p.jamMulai && jamSekarang < p.jamSelesai
+      ) || null
+
+    return {
+      ...r,
+      sedangDipinjam: Boolean(aktif),
+      peminjamAktif: aktif
+        ? {
+            namaPeminjam: aktif.namaPeminjam,
+            jamMulai: aktif.jamMulai,
+            jamSelesai: aktif.jamSelesai,
+          }
+        : null,
+      jadwalHariIni: jadwal.map((p) => ({
+        namaPeminjam: p.namaPeminjam,
+        jamMulai: p.jamMulai,
+        jamSelesai: p.jamSelesai,
+      })),
+    }
+  })
+
+  return c.json(hasil)
+})
 // POST menambah data ruangan baru
 ruangApp.post('/', async (c) => {
     const db = drizzle(c.env.DB)
