@@ -1,0 +1,36 @@
+.badge-kosong {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.badge-dipinjam {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-perbaikan {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.info-aktif {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #92400e;
+}
+
+.jadwal-kosong {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.jadwal-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.jadwal-list li {
+  margin-bottom: 2px;
+}
