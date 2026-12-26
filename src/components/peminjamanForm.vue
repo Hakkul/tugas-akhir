@@ -20,10 +20,23 @@ const emit = defineEmits<{
 
 const ruanganId = ref<number | ''>('')
 const tanggal = ref('')
-const jamMulai = ref('')
-const jamSelesai = ref('')
+const jamMulaiJam = ref('')
+const jamMulaiMenit = ref ('')
+const jamSelesaiJam = ref('')
+const jamSelesaiMenit = ref('')
 const keperluan = ref('')
 const errorLokal = ref('')
+
+const daftarJam = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
+const daftarMenit = ['00', '15', '30', '45']
+
+const jamMulai = computed(() => 
+  jamMulaiJam.value ? `${jamMulaiJam.value}:${jamMulaiMenit.value}` : ''
+)
+
+const jamSelesai = computed(() => 
+  jamSelesaiJam.value ? `${jamSelesaiJam.value}:${jamSelesaiMenit.value}` : ''
+)
 
 const ruanganTersedia = computed(() =>
   props.daftarRuangan.filter((r) => r.status.toLowerCase() === 'tersedia')
@@ -53,8 +66,8 @@ function handleSubmit() {
   // Reset form setelah dikirim
   ruanganId.value = ''
   tanggal.value = ''
-  jamMulai.value = ''
-  jamSelesai.value = ''
+  jamMulaiJam.value = ''
+  jamSelesaiJam.value = ''
   keperluan.value = ''
 }
 </script>
@@ -85,12 +98,30 @@ function handleSubmit() {
 
       <div class="form-group">
         <label class="form-label">Jam Mulai</label>
-        <input v-model="jamMulai" type="time" class="form-input" required />
+          <div class="time-select-group">
+            <select v-model="jamMulaiJam" class="form-input" required>
+              <option value="" disabled>Jam</option>
+              <option v-for="j in daftarJam" :key="j" :value="j">{{ j }}</option>
+            </select>
+            <span class="time-separator">:</span>
+          <select v-model="jamMulaiMenit" class="form-input" required>
+            <option v-for="m in daftarMenit" :key="m" :value="m">{{ m }}</option>
+          </select>
+          </div>
       </div>
 
       <div class="form-group">
         <label class="form-label">Jam Selesai</label>
-        <input v-model="jamSelesai" type="time" class="form-input" required />
+       <div class="time-select-group">
+          <select v-model="jamSelesaiJam" class="form-input" required>
+            <option value="" disabled>Jam</option>
+            <option v-for="j in daftarJam" :key="j" :value="j">{{ j }}</option>
+          </select>
+          <span class="time-separator">:</span>
+          <select v-model="jamSelesaiMenit" class="form-input" required>
+            <option v-for="m in daftarMenit" :key="m" :value="m">{{ m }}</option>
+          </select>
+        </div>
       </div>
     </div>
 

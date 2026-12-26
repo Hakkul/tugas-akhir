@@ -90,3 +90,19 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.time-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-select-group .form-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-separator {
+  font-weight: 600;
+  color: #475569;
+}
