@@ -52,3 +52,101 @@
   gap: 20px;
 }
 
+/* Wrapper tombol di pojok kanan header */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Container ikon bel + dropdown */
+.notif-wrapper {
+  position: relative;
+}
+
+.btn-notif {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.btn-notif:hover {
+  background: #f1f5f9;
+}
+
+/* Bulatan angka merah */
+.notif-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kotak dropdown notifikasi khusus Peminjam */
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  padding: 8px;
+  z-index: 50;
+}
+
+.notif-empty {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.notif-item {
+  padding: 10px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.notif-item:last-of-type {
+  border-bottom: none;
+}
+
+.notif-link {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notif-link:hover {
+  background: #e2e8f0;
+}
