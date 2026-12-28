@@ -21,9 +21,9 @@ const emit = defineEmits<{
 const ruanganId = ref<number | ''>('')
 const tanggal = ref('')
 const jamMulaiJam = ref('')
-const jamMulaiMenit = ref ('')
+const jamMulaiMenit = ref ('00')
 const jamSelesaiJam = ref('')
-const jamSelesaiMenit = ref('')
+const jamSelesaiMenit = ref('00')
 const keperluan = ref('')
 const errorLokal = ref('')
 
