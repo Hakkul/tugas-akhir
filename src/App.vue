@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import type { Ruangan, RuanganPayload } from './types/ruangan'
 import RuanganForm from './components/RuanganForm.vue'
 import RuanganTable from './components/RuanganTable.vue'
@@ -28,6 +28,55 @@ const currentUser = ref<User | null>(null)
 const cekAuthSelesai = ref(false)
 const halamanAuth = ref<'login' | 'register'>('login')
 
+const tampilNotif = ref(false)
+const notifSudahDilihat = ref<string[]>([])
+
+// Admin: hitung jumlah pengajuan yang masih menunggu
+const jumlahMenunggu = computed(() =>
+  daftarPeminjaman.value.filter((p) => p.status.toLowerCase() === 'menunggu').length
+)
+
+const notifPeminjam = computed(() => {
+  if (!currentUser.value || currentUser.value.role === 'admin') return []
+  return daftarPeminjaman.value
+    .filter((p) => {
+      const s = p.status.toLowerCase()
+      return s === 'disetujui' || s === 'ditolak'
+    })
+    .map((p) => {
+      const notifKey = `${p.id}-${p.status.toLowerCase()}`
+      return {
+        ...p,
+        notifKey,
+        baru: !notifSudahDilihat.value.includes(notifKey),
+      }
+    })
+})
+
+const jumlahNotifBaruUser = computed(() =>
+  notifPeminjam.value.filter((n) => n.baru).length
+)
+
+function muatNotifDilihat() {
+  if (!currentUser.value) return
+  const saved = localStorage.getItem(`notif_dilihat_${currentUser.value.id}`)
+  notifSudahDilihat.value = saved ? JSON.parse(saved) : []
+}
+
+function klikNotif() {
+  if (!currentUser.value) return
+  if (currentUser.value.role === 'admin') {
+    pindahTab('peminjaman')
+    return
+  }
+  tampilNotif.value = !tampilNotif.value
+  if (tampilNotif.value) {
+    const semuaKey = notifPeminjam.value.map((n) => n.notifKey)
+    notifSudahDilihat.value = semuaKey
+    localStorage.setItem(`notif_dilihat_${currentUser.value.id}`, JSON.stringify(semuaKey))
+  }
+}
+
 
 function resetPesan() {
   pesanError.value = ''
@@ -48,6 +97,7 @@ async function cekSesi() {
     if (res.ok) {
       const data = await res.json()
       currentUser.value = data.user
+      muatNotifDilihat()
       await Promise.all([ambilDataRuangan(), ambilDataPeminjaman()])
     }
   } finally {
@@ -58,6 +108,7 @@ async function cekSesi() {
 async function handleLoginSukses(user: User) {
   currentUser.value = user
   tabAktif.value = 'ruangan'
+  muatNotifDilihat()
   resetPesan()
   await Promise.all([ambilDataRuangan(), ambilDataPeminjaman()])
 }
@@ -73,8 +124,8 @@ async function handleLogout() {
   resetPesan()
 }
 
-async function ambilDataRuangan() {
-  loading.value = true
+async function ambilDataRuangan(silent = false) {
+    if (!silent) loading.value = true
   pesanError.value = ''
   try {
     const res = await fetch('/api/ruangan')
@@ -83,13 +134,13 @@ async function ambilDataRuangan() {
   } catch (err: any) {
     pesanError.value = err.message
   } finally {
-    loading.value = false
+     if (!silent) loading.value = false
   }
 }
 
-async function ambilDataPeminjaman() {
-  loading.value = true
-  pesanError.value = ''
+async function ambilDataPeminjaman(silent = false) {
+  // pesanError.value = ''
+  if (!silent) loadingPeminjaman.value = true
   try {
     const res = await fetch('/api/peminjaman')
     const data = await res.json()
@@ -99,12 +150,12 @@ async function ambilDataPeminjaman() {
   } catch (err:any) {
     pesanError.value = err.message
   } finally {
-    loadingPeminjaman.value = false
+    if (!silent) loadingPeminjaman.value = false
   }
 }
 
 async function ajukanPeminjaman(payload: PeminjamanPayload) {
-  loading.value = true
+ submitPeminjaman.value = true
   resetPesan()
   try {
     const res = await fetch('/api/peminjaman', {
@@ -113,7 +164,7 @@ async function ajukanPeminjaman(payload: PeminjamanPayload) {
       body: JSON.stringify(payload)
     })
     const data = await res.json()
-    if (!res.ok) throw new Error(data || 'Gagal mengajukan ruang')
+    if (!res.ok) throw new Error(data.error || 'Gagal mengajukan ruang')
     pesanSukses.value = 'Pengajuan peminjaman berhasil dikirim'
     await ambilDataPeminjaman()
   } catch (err:any) {
@@ -161,7 +212,7 @@ async function ubahStatusPeminjaman(id: number, status: StatusPeminjaman) {
     : 'Pengajuan peminjaman berhasil dibatalkan'
   await ambilDataPeminjaman()
   } catch (err: any) {
-    pesanError.value = err.messagge
+    pesanError.value = err.message
   }
   }
 
@@ -230,7 +281,44 @@ onMounted(() => {
           Halo, <strong>{{ currentUser.nama }}</strong>
           <span> ({{ currentUser.role }})</span>
         </div>
+        <div class="header-actions">
+        <div class="notif-wrapper">
+          <button type="button" class="btn-notif" @click="klikNotif" title="Notifikasi">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span
+            v-if="(currentUser.role === 'admin' ? jumlahMenunggu : jumlahNotifBaruUser) > 0"
+            class="notif-badge"
+          >
+            {{ currentUser.role === 'admin' ? jumlahMenunggu : jumlahNotifBaruUser }}
+          </span>
+        </button>
+
+        <!-- Dropdown notifikasi khusus Peminjam -->
+            <div v-if="tampilNotif && currentUser.role !== 'admin'" class="notif-dropdown">
+              <div v-if="notifPeminjam.length === 0" class="notif-empty">
+                Belum ada notifikasi status.
+              </div>
+              <div v-for="n in notifPeminjam" :key="n.notifKey" class="notif-item">
+                <span>
+                  Pengajuan <strong>{{ n.namaRuang || `Ruangan #${n.ruanganId}` }}</strong>
+                  ({{ n.tanggal }}) telah
+                  <strong>{{ n.status }}</strong>.
+                </span>
+              </div>
+              <button
+                type="button"
+                class="notif-link"
+                @click="tampilNotif = false; pindahTab('peminjaman')"
+              >
+                Lihat Riwayat
+              </button>
+            </div>
+          </div>
         <button @click="handleLogout">Logout</button>
+        </div>
       </header>
 
       <h1>Sistem Peminjaman Ruangan</h1>
