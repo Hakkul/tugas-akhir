@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import type { Ruangan, RuanganPayload } from './types/ruangan'
 import RuanganForm from './components/RuanganForm.vue'
 import RuanganTable from './components/RuanganTable.vue'
@@ -15,8 +15,6 @@ const daftarRuangan = ref<Ruangan[]>([])
 const ruanganDiedit = ref<Ruangan | null>(null)
 const loading = ref(false)
 const pesanError = ref('')
-
-
 
 const daftarPeminjaman = ref<Peminjaman[]>([])
 const loadingPeminjaman = ref(false)
@@ -251,6 +249,35 @@ async function hapusRuangan(id: number, nama: string) {
     pesanError.value = err.message
   }
 }
+
+let pollingTimer: ReturnType<typeof setInterval> | null = null
+
+function mulaiPolling() {
+  hentiPolling()
+  pollingTimer = setInterval(() => {
+    // Jangan request API kalau tab browser sedang tidak dibuka/minimized
+    if (document.hidden || !currentUser.value) return
+    ambilDataRuangan(true)
+    ambilDataPeminjaman(true)
+  }, 5000) // cek ulang tiap 5 detik
+}
+
+function hentiPolling() {
+  if (pollingTimer) {
+    clearInterval(pollingTimer)
+    pollingTimer = null
+  }
+}
+
+// Mulai polling otomatis saat login, berhenti saat logout
+watch(currentUser, (val) => {
+  if (val) mulaiPolling()
+  else hentiPolling()
+}, { immediate: true })
+
+onUnmounted(() => {
+  hentiPolling()
+})
 
 onMounted(() => {
   cekSesi()
