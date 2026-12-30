@@ -39,7 +39,7 @@ const notifPeminjam = computed(() => {
   return daftarPeminjaman.value
     .filter((p) => {
       const s = p.status.toLowerCase()
-      return s === 'disetujui' || s === 'ditolak'
+      return s === 'disetujuhi' || s === 'ditolak'
     })
     .map((p) => {
       const notifKey = `${p.id}-${p.status.toLowerCase()}`
@@ -115,16 +115,18 @@ async function handleLogout() {
   await fetch('/api/auth/logout', { method: 'POST' })
   currentUser.value = null
   ruanganDiedit.value = null
-  // pesanError.value = ''
-  resetPesan()
+  tampilNotif.value = false
+  notifSudahDilihat.value = []
   daftarPeminjaman.value = []
   tabAktif.value = 'ruangan'
   resetPesan()
 }
 
 async function ambilDataRuangan(silent = false) {
-    if (!silent) loading.value = true
-  pesanError.value = ''
+    if (!silent) { 
+    loading.value = true
+    pesanError.value = ''
+    }
   try {
     const res = await fetch('/api/ruangan')
     if (!res.ok) throw new Error('Gagal mengambil data ruangan')
@@ -281,7 +283,6 @@ onUnmounted(() => {
 
 onMounted(() => {
   cekSesi()
-  ambilDataRuangan()
 })
 </script>
 
