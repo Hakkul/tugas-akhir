@@ -20,6 +20,7 @@ const daftarPeminjaman = ref<Peminjaman[]>([])
 const loadingPeminjaman = ref(false)
 const submitPeminjaman = ref(false)
 const tabAktif = ref<'ruangan' | 'peminjaman'>('ruangan')
+const tampilFormAdmin = ref(false)
 const pesanSukses = ref('')
 
 const currentUser = ref<User | null>(null)
@@ -83,6 +84,7 @@ function resetPesan() {
 
 function pindahTab(tab: 'ruangan' | 'peminjaman') {
   tabAktif.value = tab
+  tampilFormAdmin.value = false
   resetPesan()
   if (tab === 'peminjaman' && currentUser.value) {
     ambilDataPeminjaman()
@@ -119,6 +121,7 @@ async function handleLogout() {
   notifSudahDilihat.value = []
   daftarPeminjaman.value = []
   tabAktif.value = 'ruangan'
+  tampilFormAdmin.value = false
   resetPesan()
 }
 
@@ -186,7 +189,7 @@ async function ubahStatusPeminjaman(id: number, status: StatusPeminjaman) {
   
   const data = await res.json()
   if (!res.ok) throw new Error(data.error || 'gagal mengubah status') 
-    pesanSukses.value = `Status peminjaman berhaasil diubah menjadi "${status}"`
+    pesanSukses.value = `Status peminjaman berhasil diubah menjadi "${status}"`
   await ambilDataPeminjaman()
 } catch (err: any) {
   pesanError.value = err.message
@@ -366,7 +369,7 @@ onMounted(() => {
           :class="{ active: tabAktif === 'peminjaman' }"
           @click="pindahTab('peminjaman')"
         >
-          Peminjaman
+        {{ currentUser.role === 'admin' ? 'Kelolah Ruangan' : 'Peminjaman' }}
         </button>
       </nav>
 
@@ -396,7 +399,13 @@ onMounted(() => {
       <!-- Tab: Peminjaman -->
       <template v-else>
         <div class="peminjaman-section">
+          <div v-if="currentUser.role === 'admin'" style="display: flex; justify-content: flex-end;">
+            <button type="button" @click="tampilFormAdmin = !tampilFormAdmin">
+              {{ tampilFormAdmin ? 'Tutup Form Pinjam' : '+ Pinjam Ruangan' }}
+            </button>
+          </div>
           <peminjamanForm
+          v-if="currentUser.role !== 'admin' || tampilFormAdmin"
             :daftar-ruangan="daftarRuangan"
             :loading="submitPeminjaman"
             @simpan="ajukanPeminjaman"
