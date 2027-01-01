@@ -39,18 +39,24 @@
   color: #334155;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
-  padding: 12px 14px;
+  height: 40px;
+  padding: 0px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 14px;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #1e293b;
   outline: none;
   box-sizing: border-box;
   transition: 0.3s;
 }
 
-.field input:focus {
+.field input:focus,
+.field select :focus{
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }

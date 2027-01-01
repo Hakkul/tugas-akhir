@@ -8,6 +8,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     simpan: [payload: RuanganPayload, idEdit: number | null]
+    batal: []
 }>()
 
 const form = ref<RuanganPayload>({
@@ -64,7 +65,7 @@ function handleSubmit() {
 
             <div class="field">
                 <label> Fasilitas </label>
-                <input v-model="form.fasilitas" type="text" placeholder="Cotoh: AC, Proyektor, Kipas", required>
+                <input v-model="form.fasilitas" type="text" placeholder="Contoh: AC, Proyektor, Kipas", required>
             </div>
 
             <div class="field">
